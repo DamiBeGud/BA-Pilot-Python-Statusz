@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: df-ba-pilot-python-statusz-cee6497bbbb2407f-config
+  namespace: deployflow-test
+  labels:
+    app.kubernetes.io/name: df-ba-pilot-python-statusz-cee6497bbbb2407f
+    app.kubernetes.io/managed-by: deployflow
+    app.kubernetes.io/instance: cee6497b-bbb2-407f-b24f-f10f6b8561f6
+data:
+  PORT: '8231'
+  HOST: 0.0.0.0
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUNBUFFERED: '1'
