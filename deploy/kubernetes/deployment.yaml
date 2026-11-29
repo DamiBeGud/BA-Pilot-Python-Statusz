@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: df-ba-pilot-python-statusz-cee6497bbbb2407f
+  namespace: deployflow-test
+  labels: &id001
+    app.kubernetes.io/name: df-ba-pilot-python-statusz-cee6497bbbb2407f
+    app.kubernetes.io/managed-by: deployflow
+    app.kubernetes.io/instance: cee6497b-bbb2-407f-b24f-f10f6b8561f6
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+      annotations:
+        deployflow.io/config-sha256: e08796eed514550873dccb2e166754bdb1f726dbb2979e6fc3ab6bae8095ecff
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: df-ba-pilot-python-statusz-cee6497bbbb2407f
+        image: ghcr.io/damibegud/ba-pilot-python-statusz:9f99c68fdda81fe0ed35fdd65fb2b29c9c037eac
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8231
+          name: http
+        envFrom:
+        - configMapRef:
+            name: df-ba-pilot-python-statusz-cee6497bbbb2407f-config
+        env: []
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        readinessProbe:
+          httpGet:
+            path: /statusz
+            port: http
+        livenessProbe:
+          httpGet:
+            path: /statusz
+            port: http
